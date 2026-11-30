@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Paws - Pet Care Appointment Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header>
+    <h1>🐾 Happy Paws</h1>
+    <p>Pet Care Appointment Portal</p>
+  </header>
+
+  <!-- ============ NAVIGATION ============ -->
+  <nav>
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('services')">Services</button>
+    <button class="user-only" onclick="showSection('pets')">My Pets</button>
+    <button class="user-only" onclick="showSection('book')">Book Appointment</button>
+    <button class="user-only" onclick="showSection('appointments')">My Appointments</button>
+    <button class="user-only" onclick="showSection('history')">Service History</button>
+    <button class="user-only" onclick="showSection('notifications')">Notifications <span id="notifCount"></span></button>
+    <button class="admin-only" onclick="showSection('admin')">Admin Dashboard</button>
+    <button class="guest-only" onclick="showSection('login')">Login</button>
+    <button class="guest-only" onclick="showSection('register')">Register</button>
+    <button class="logged-in" onclick="logout()">Logout</button>
+  </nav>
+
+  <p id="welcomeText"></p>
+
+  <main>
+
+    <!-- ============ HOME ============ -->
+    <section id="home" class="page">
+      <h2>Welcome to Happy Paws</h2>
+      <p>
+        Happy Paws helps pet owners find vets, groomers and trainers and book appointments online.
+        You can add your pets, choose a service, pick a date and time, and see your booking history.
+      </p>
+
+      <h3>How it works</h3>
+      <ol>
+        <li>Register and login to your account.</li>
+        <li>Add your pet's details in the "My Pets" page.</li>
+        <li>Look at the services and choose a provider.</li>
+        <li>Book an appointment with date and time.</li>
+        <li>Check your appointment status and notifications.</li>
+      </ol>
+
+      <button class="big-btn" onclick="showSection('services')">View Services</button>
+      <button class="big-btn" onclick="showSection('register')">Create Account</button>
+    </section>
+
+    <!-- ============ REGISTER ============ -->
+    <section id="register" class="page">
+      <h2>Register</h2>
+      <form id="registerForm">
+        <label>Full Name:</label>
+        <input type="text" id="regName" placeholder="Enter your name">
+
+        <label>Email:</label>
+        <input type="text" id="regEmail" placeholder="Enter your email">
+
+        <label>Password (minimum 4 characters):</label>
+        <input type="password" id="regPassword" placeholder="Enter password">
+
+        <button type="submit">Register</button>
+      </form>
+      <p>Already have an account? <a href="#" onclick="showSection('login'); return false;">Login here</a></p>
+    </section>
+
+    <!-- ============ LOGIN ============ -->
+    <section id="login" class="page">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <label>Email:</label>
+        <input type="text" id="loginEmail" placeholder="Enter your email">
+
+        <label>Password:</label>
+        <input type="password" id="loginPassword" placeholder="Enter password">
+
+        <button type="submit">Login</button>
+      </form>
+      <p>New user? <a href="#" onclick="showSection('register'); return false;">Register here</a></p>
+      <p class="note">Admin demo login: admin@petcare.com / admin123</p>
+    </section>
+
+    <!-- ============ SERVICES / PROVIDERS ============ -->
+    <section id="services" class="page">
+      <h2>Services and Providers</h2>
+      <label>Filter by provider type:</label>
+      <select id="typeFilter">
+        <option value="All">All</option>
+        <option value="Veterinarian">Veterinarian</option>
+        <option value="Groomer">Groomer</option>
+        <option value="Trainer">Trainer</option>
+      </select>
+      <div id="providerList"></div>
+    </section>
+
+    <!-- ============ MY PETS ============ -->
+    <section id="pets" class="page">
+      <h2>My Pets</h2>
+
+      <h3>Add a new pet</h3>
+      <form id="petForm">
+        <label>Pet Name:</label>
+        <input type="text" id="petName" placeholder="e.g. Bruno">
+
+        <label>Pet Type:</label>
+        <select id="petType">
+          <option value="Dog">Dog</option>
+          <option value="Cat">Cat</option>
+          <option value="Rabbit">Rabbit</option>
+          <option value="Bird">Bird</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label>Breed:</label>
+        <input type="text" id="petBreed" placeholder="e.g. Labrador">
+
+        <label>Age (in years):</label>
+        <input type="number" id="petAge" min="0" max="40" step="0.5" placeholder="e.g. 2">
+
+        <button type="submit">Add Pet</button>
+      </form>
+
+      <h3>Pet list</h3>
+      <div id="petList"></div>
+    </section>
+
+    <!-- ============ BOOK APPOINTMENT ============ -->
+    <section id="book" class="page">
+      <h2>Book an Appointment</h2>
+      <form id="bookForm">
+        <label>Select Pet:</label>
+        <select id="bookPet"></select>
+
+        <label>Select Provider:</label>
+        <select id="bookProvider"></select>
+
+        <label>Select Service:</label>
+        <select id="bookService"></select>
+
+        <label>Select Date:</label>
+        <input type="date" id="bookDate">
+
+        <label>Select Time:</label>
+        <select id="bookTime"></select>
+
+        <label>Notes (optional):</label>
+        <textarea id="bookNotes" rows="3" placeholder="Anything the provider should know"></textarea>
+
+        <button type="submit">Book Appointment</button>
+      </form>
+      <p id="noPetMessage" class="error"></p>
+    </section>
+
+    <!-- ============ MY APPOINTMENTS ============ -->
+    <section id="appointments" class="page">
+      <h2>My Appointments</h2>
+      <p>These are your pending and confirmed appointments.</p>
+      <div id="appointmentList"></div>
+    </section>
+
+    <!-- ============ SERVICE HISTORY ============ -->
+    <section id="history" class="page">
+      <h2>Service History</h2>
+      <p>Completed and cancelled appointments are shown here.</p>
+      <div id="historyList"></div>
+    </section>
+
+    <!-- ============ NOTIFICATIONS ============ -->
+    <section id="notifications" class="page">
+      <h2>Notifications</h2>
+      <h3>Reminders</h3>
+      <div id="reminderList"></div>
+      <h3>Messages</h3>
+      <div id="notificationList"></div>
+      <button onclick="clearNotifications()">Clear All Messages</button>
+    </section>
+
+    <!-- ============ ADMIN DASHBOARD ============ -->
+    <section id="admin" class="page">
+      <h2>Admin Dashboard</h2>
+      <div id="adminStats"></div>
+
+      <h3>All Appointments</h3>
+      <div id="adminAppointments"></div>
+
+      <h3>Appointments per Provider</h3>
+      <div id="adminProviders"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>CA1 Project | Pet Care Appointment Portal | Course Code: XXXXX</p>
+    <p>Made by: Your Name (Reg. No. XXXXXXXX)</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
